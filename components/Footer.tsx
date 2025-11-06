@@ -10,9 +10,7 @@ const Footer: React.FC = () => {
                     <span className="ml-2 text-xl font-bold text-white">BeanHealth</span>
                 </div>
                 <div className="flex justify-center space-x-6">
-                    <a href="#" className="text-gray-400 hover:text-white">Twitter</a>
-                    <a href="#" className="text-gray-400 hover:text-white">LinkedIn</a>
-                    <a href="#" className="text-gray-400 hover:text-white">Facebook</a>
+                    <a href="https://www.linkedin.com/company/beanhealth/?viewAsMember=true" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white">LinkedIn</a>
                 </div>
                 <div className="mt-8 flex justify-center space-x-6 text-sm text-gray-400">
                     <a href="#" className="hover:text-white">Terms</a>

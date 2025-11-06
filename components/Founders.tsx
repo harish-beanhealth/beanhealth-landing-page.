@@ -57,8 +57,8 @@ const Founders: React.FC = () => {
             title="Biotechnologist & Co-Founder"
             description="Leading the development of BeanHealth's core technology platform and IoT sensor integration. Brings deep expertise in biotech innovation and healthcare systems."
             gradient="bg-gradient-to-br from-green-50 to-cyan-50"
-            linkedin="#"
-            email="harish@beanhealth.com"
+            linkedin="https://www.linkedin.com/in/harish-s-espresso"
+            email="harish@beanhealth.in"
           />
           <FounderCard
             image="🧑‍⚕️"
@@ -66,7 +66,7 @@ const Founders: React.FC = () => {
             title="Chief Nephrologist & Co-Founder"
             description="Brings 15+ years of clinical nephrology experience and leads the medical strategy. Ensures BeanHealth meets the real needs of CKD patients and healthcare providers."
             gradient="bg-gradient-to-br from-cyan-50 to-blue-50"
-            linkedin="#"
+            linkedin="https://www.linkedin.com/in/ilangovan-veerappan-a4398129/"
             email="ilangovan@beanhealth.com"
           />
         </div>

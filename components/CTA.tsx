@@ -32,13 +32,14 @@ const CTA: React.FC = () => {
      });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmissionMessage('');
 
     let successMessage = '';
-    let data;
+    let data: any;
+    let subject = '';
     let hasValidationError = false;
 
     if (activeTab === 'waitlist') {
@@ -48,6 +49,7 @@ const CTA: React.FC = () => {
         hasValidationError = true;
       } else {
         successMessage = `✅ Success! You've been added to the waitlist. We'll be in touch at ${data.email}.`;
+        subject = `BeanHealth Waitlist Signup: ${data.email}`;
       }
     } else if (activeTab === 'partner') {
       data = formData.partner;
@@ -56,6 +58,7 @@ const CTA: React.FC = () => {
         hasValidationError = true;
       } else {
         successMessage = `✅ Thank you, ${data.name}! We've received your partnership inquiry and will get back to you at ${data.email} soon.`;
+        subject = `BeanHealth Partnership Inquiry: ${data.company}`;
       }
     } else if (activeTab === 'demo') {
       data = formData.demo;
@@ -64,6 +67,7 @@ const CTA: React.FC = () => {
         hasValidationError = true;
       } else {
         successMessage = `✅ Thank you, ${data.name}! We've received your demo request. Our team will contact you at ${data.email} to schedule it.`;
+        subject = `BeanHealth Demo Request: ${data.name} (${data.role})`;
       }
     }
 
@@ -72,12 +76,61 @@ const CTA: React.FC = () => {
       return;
     }
 
-    // Simulate a quick network request for better UX, then show success.
-    setTimeout(() => {
-      setSubmissionMessage(successMessage);
-      resetForm();
-      setIsSubmitting(false);
-    }, 500);
+    // To receive form submissions, you can use a service like Formspree.
+    // 1. Create a new form on a service like https://formspree.io/
+    // 2. Set the recipient email to harish@beanhealth.in
+    // 3. Replace the placeholder URL below with your actual form endpoint.
+    const FORM_ENDPOINT = "https://formspree.io/f/YOUR_UNIQUE_FORM_ID";
+    
+    // If the endpoint is still a placeholder, simulate a success to prevent errors
+    // and guide the developer to configure the form.
+    if (FORM_ENDPOINT.includes("YOUR_UNIQUE_FORM_ID")) {
+      console.warn(
+        "FORM SUBMISSION SIMULATED: Please replace 'YOUR_UNIQUE_FORM_ID' in components/CTA.tsx with your actual Formspree endpoint to receive emails."
+      );
+      setTimeout(() => {
+        setSubmissionMessage(successMessage);
+        resetForm();
+        setIsSubmitting(false);
+      }, 1000); // Simulate network delay
+      return;
+    }
+    
+    const payload = {
+        ...data,
+        _subject: subject,
+        'Form Type': activeTab,
+    };
+
+    try {
+        const response = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+            setSubmissionMessage(successMessage);
+            resetForm();
+        } else {
+             const errorData = await response.json();
+             // Handle different Formspree error formats
+             if (errorData && errorData.errors && Array.isArray(errorData.errors)) {
+                 setSubmissionMessage(`Error: ${errorData.errors.map((error: any) => error.message).join(', ')}`);
+             } else if (errorData && errorData.error) {
+                 setSubmissionMessage(`Error: ${errorData.error}`);
+             } else {
+                setSubmissionMessage('Sorry, there was an error submitting your request. Please try again.');
+            }
+        }
+    } catch (error) {
+        setSubmissionMessage('A network error occurred. Please check your connection and try again.');
+    } finally {
+        setIsSubmitting(false);
+    }
   };
   
   const handleTabClick = (tabId: Tab) => {
